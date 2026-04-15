@@ -1,0 +1,35 @@
+site_name: Data Lakehouse PySpark
+site_description: Documentação do projeto PySpark com Delta Lake e Apache Iceberg
+site_url: https://example.github.io/data-lakehouse-pyspark/
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Contextualização: index.md
+  - Apache Spark: apache-spark.md
+  - Delta Lake: delta.md
+  - Apache Iceberg: iceberg.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
