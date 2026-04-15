@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-lakehouse-pyspark"
+version = "0.1.0"
+description = "Ambiente PySpark com Delta Lake e Apache Iceberg, documentado com MkDocs"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "pyspark==3.5.1",
+  "delta-spark==3.2.0",
+  "pandas==2.2.3",
+  "pyarrow==16.1.0",
+  "jupyterlab==4.2.5",
+  "ipykernel==6.29.5",
+  "httpx<0.28",
+]
+
+[project.optional-dependencies]
+docs = [
+  "mkdocs==1.6.1",
+  "mkdocs-material==9.5.31",
+  "pymdown-extensions==10.10.1",
+]
+dev = [
+  "ruff==0.6.9",
+]
+
+[project.scripts]
+run-delta-demo = "data_lakehouse_pyspark.demo_delta:main"
+run-iceberg-demo = "data_lakehouse_pyspark.demo_iceberg:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+line-ending = "lf"

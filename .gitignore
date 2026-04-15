@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+site/
+.coverage
+coverage.xml
+*.egg-info/
+dist/
+build/
+data/delta_warehouse/
+data/iceberg_warehouse/
+logs/*.log
