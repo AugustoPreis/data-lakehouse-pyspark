@@ -1,0 +1,40 @@
+name: data-lakehouse-pyspark
+
+x-lakehouse-common: &lakehouse-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: data-lakehouse-pyspark:local
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+    - lakehouse_venv:/workspace/.venv
+    - lakehouse_ivy_cache:/root/.ivy2
+    - lakehouse_uv_python:/root/.local/share/uv
+  environment:
+    JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+    SPARK_LOCAL_IP: 127.0.0.1
+
+services:
+  app:
+    <<: *lakehouse-common
+    command: ["uv", "run", "python", "main.py"]
+
+  jupyter:
+    <<: *lakehouse-common
+    command:
+      - uv
+      - run
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --allow-root
+    ports:
+      - "8888:8888"
+
+volumes:
+  lakehouse_venv:
+  lakehouse_ivy_cache:
+  lakehouse_uv_python:

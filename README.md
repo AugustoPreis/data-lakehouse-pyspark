@@ -15,18 +15,28 @@ Resolve o fluxo completo do projeto com menos fricção do que alternativas mais
 - Uma base sintética pequena para tornar a reprodução trivial.
 - Quatro páginas no MkDocs: contextualização, Apache Spark, Delta Lake e Apache Iceberg.
 
-## Requisitos do ambiente
+## Requisitos do ambiente local (opcional)
 
 - Git
 - Python 3.11.13.
 - Java 17 (Spark utiliza).
 - UV instalado localmente.
 
+Se preferir, voce pode executar todo o projeto com Docker Compose sem instalar Python, Java e UV na maquina host.
+
+## Requisitos para execução com Docker
+
+- Docker Engine 24+.
+- Docker Compose Plugin 2.20+ (`docker compose`).
+
 ## Estrutura principal
 
 ```txt
 data-lakehouse-pyspark/
 ├── README.md
+├── Dockerfile
+├── docker-compose.yml
+├── docker/
 ├── pyproject.toml
 ├── mkdocs.yml
 ├── docs/
@@ -63,6 +73,57 @@ uv run jupyter lab
 ```
 
 O projeto inclui uma configuração local em `.jupyter/jupyter_server_config.py` para funcionar também em ambientes de desenvolvimento com usuário root (como containers).
+
+## Execucao com Docker Compose
+
+### 1. Build da imagem
+
+```bash
+docker compose build
+```
+
+### 2. Comandos de demo
+
+```bash
+docker compose run --rm app uv run run-delta-demo
+docker compose run --rm app uv run run-iceberg-demo
+```
+
+Também e possivel executar a entrada principal:
+
+```bash
+docker compose run --rm app uv run python main.py
+```
+
+### 3. JupyterLab em container
+
+```bash
+docker compose up jupyter
+```
+
+Depois abra `http://localhost:8888` no navegador.
+
+### 4. Comandos de documentação no container
+
+Para servir documentação localmente:
+
+```bash
+docker compose run --rm -p 8000:8000 app uv run mkdocs serve -a 0.0.0.0:8000
+```
+
+Para publicar no `gh-pages`:
+
+```bash
+docker compose run --rm app uv run mkdocs gh-deploy --force
+```
+
+### Observações sobre o ambiente containerizado
+
+- O volume `lakehouse_venv` persiste o ambiente Python dentro do container.
+- O volume `lakehouse_ivy_cache` persiste dependencias Java baixadas pelo Spark.
+- O volume `lakehouse_uv_python` persiste o runtime Python gerenciado pelo UV entre execucoes.
+- O diretório do projeto e montado no container para manter o ciclo de desenvolvimento igual ao fluxo local.
+- Na primeira execução de cada serviço, o `uv sync` pode levar mais tempo para preparar o ambiente.
 
 ## Executando os notebooks
 
