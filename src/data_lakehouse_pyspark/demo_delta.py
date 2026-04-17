@@ -13,9 +13,19 @@ def run_delta_demo() -> None:
             )
 
         spark.sql(
-            "INSERT INTO delta_lakehouse.orders VALUES (4, 4, DATE '2026-02-10', 'NEW', 2400.0)"
+            """
+            INSERT INTO delta_lakehouse.orders
+            (order_id, customer_id, order_date, status, total_amount)
+            VALUES (4, 4, DATE '2026-02-10', 'NEW', 2400.0)
+            """
         )
-        spark.sql("INSERT INTO delta_lakehouse.order_items VALUES (5, 4, 1, 1, 3200.0, 3200.0)")
+        spark.sql(
+            """
+            INSERT INTO delta_lakehouse.order_items
+            (order_item_id, order_id, product_id, quantity, unit_price, line_amount)
+            VALUES (5, 4, 1, 1, 3200.0, 3200.0)
+            """
+        )
         spark.sql("UPDATE delta_lakehouse.orders SET status = 'SHIPPED' WHERE order_id = 1")
         spark.sql("DELETE FROM delta_lakehouse.order_items WHERE order_item_id = 2")
 
