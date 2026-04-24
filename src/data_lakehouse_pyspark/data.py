@@ -1,135 +1,87 @@
 from datetime import date
 
+from pyspark.sql.types import DateType, DoubleType, LongType, StringType, StructField, StructType
 
-def build_customers_rows() -> list[dict[str, object]]:
+CUSTOMERS_SCHEMA = StructType(
+    [
+        StructField("customer_id", LongType(), False),
+        StructField("full_name", StringType(), False),
+        StructField("email", StringType(), False),
+        StructField("city", StringType(), False),
+        StructField("created_at", DateType(), False),
+    ]
+)
+
+PRODUCTS_SCHEMA = StructType(
+    [
+        StructField("product_id", LongType(), False),
+        StructField("product_name", StringType(), False),
+        StructField("category", StringType(), False),
+        StructField("unit_price", DoubleType(), False),
+    ]
+)
+
+ORDERS_SCHEMA = StructType(
+    [
+        StructField("order_id", LongType(), False),
+        StructField("customer_id", LongType(), False),
+        StructField("order_date", DateType(), False),
+        StructField("status", StringType(), False),
+        StructField("total_amount", DoubleType(), False),
+    ]
+)
+
+ORDER_ITEMS_SCHEMA = StructType(
+    [
+        StructField("order_item_id", LongType(), False),
+        StructField("order_id", LongType(), False),
+        StructField("product_id", LongType(), False),
+        StructField("quantity", LongType(), False),
+        StructField("unit_price", DoubleType(), False),
+        StructField("line_amount", DoubleType(), False),
+    ]
+)
+
+
+def build_customers_rows() -> list[tuple[object, ...]]:
     return [
-        {
-            "customer_id": 1,
-            "full_name": "Ana Souza",
-            "email": "ana.souza@example.com",
-            "city": "São Paulo",
-            "created_at": date(2026, 1, 5),
-        },
-        {
-            "customer_id": 2,
-            "full_name": "Bruno Lima",
-            "email": "bruno.lima@example.com",
-            "city": "Campinas",
-            "created_at": date(2026, 1, 8),
-        },
-        {
-            "customer_id": 3,
-            "full_name": "Carla Mendes",
-            "email": "carla.mendes@example.com",
-            "city": "Belo Horizonte",
-            "created_at": date(2026, 1, 11),
-        },
-        {
-            "customer_id": 4,
-            "full_name": "Diego Rocha",
-            "email": "diego.rocha@example.com",
-            "city": "Curitiba",
-            "created_at": date(2026, 1, 18),
-        },
+        (1, "Ana Souza", "ana.souza@example.com", "São Paulo", date(2026, 1, 5)),
+        (2, "Bruno Lima", "bruno.lima@example.com", "Campinas", date(2026, 1, 8)),
+        (3, "Carla Mendes", "carla.mendes@example.com", "Belo Horizonte", date(2026, 1, 11)),
+        (4, "Diego Rocha", "diego.rocha@example.com", "Curitiba", date(2026, 1, 18)),
     ]
 
 
-def build_products_rows() -> list[dict[str, object]]:
+def build_products_rows() -> list[tuple[object, ...]]:
     return [
-        {
-            "product_id": 1,
-            "product_name": "Notebook 14",
-            "category": "Tecnologia",
-            "unit_price": 3200.0,
-        },
-        {
-            "product_id": 2,
-            "product_name": "Mouse Sem Fio",
-            "category": "Tecnologia",
-            "unit_price": 120.0,
-        },
-        {
-            "product_id": 3,
-            "product_name": "Cadeira Ergonômica",
-            "category": "Escritório",
-            "unit_price": 980.0,
-        },
-        {
-            "product_id": 4,
-            "product_name": "Monitor 27",
-            "category": "Tecnologia",
-            "unit_price": 1450.0,
-        },
+        (1, "Notebook 14", "Tecnologia", 3200.0),
+        (2, "Mouse Sem Fio", "Tecnologia", 120.0),
+        (3, "Cadeira Ergonômica", "Escritório", 980.0),
+        (4, "Monitor 27", "Tecnologia", 1450.0),
     ]
 
 
-def build_orders_rows() -> list[dict[str, object]]:
+def build_orders_rows() -> list[tuple[object, ...]]:
     return [
-        {
-            "order_id": 1,
-            "customer_id": 1,
-            "order_date": date(2026, 2, 2),
-            "status": "NEW",
-            "total_amount": 3320.0,
-        },
-        {
-            "order_id": 2,
-            "customer_id": 2,
-            "order_date": date(2026, 2, 5),
-            "status": "NEW",
-            "total_amount": 980.0,
-        },
-        {
-            "order_id": 3,
-            "customer_id": 3,
-            "order_date": date(2026, 2, 7),
-            "status": "NEW",
-            "total_amount": 1570.0,
-        },
+        (1, 1, date(2026, 2, 2), "NEW", 3320.0),
+        (2, 2, date(2026, 2, 5), "NEW", 980.0),
+        (3, 3, date(2026, 2, 7), "NEW", 1570.0),
     ]
 
 
-def build_order_items_rows() -> list[dict[str, object]]:
+def build_order_items_rows() -> list[tuple[object, ...]]:
     return [
-        {
-            "order_item_id": 1,
-            "order_id": 1,
-            "product_id": 1,
-            "quantity": 1,
-            "unit_price": 3200.0,
-            "line_amount": 3200.0,
-        },
-        {
-            "order_item_id": 2,
-            "order_id": 1,
-            "product_id": 2,
-            "quantity": 1,
-            "unit_price": 120.0,
-            "line_amount": 120.0,
-        },
-        {
-            "order_item_id": 3,
-            "order_id": 2,
-            "product_id": 3,
-            "quantity": 1,
-            "unit_price": 980.0,
-            "line_amount": 980.0,
-        },
-        {
-            "order_item_id": 4,
-            "order_id": 3,
-            "product_id": 4,
-            "quantity": 1,
-            "unit_price": 1450.0,
-            "line_amount": 1450.0,
-        },
+        (1, 1, 1, 1, 3200.0, 3200.0),
+        (2, 1, 2, 1, 120.0, 120.0),
+        (3, 2, 3, 1, 980.0, 980.0),
+        (4, 3, 4, 1, 1450.0, 1450.0),
     ]
 
 
 def build_dataset_frames(spark):
     return {
-        "customers": spark.createDataFrame(build_customers_rows()),
-        "products": spark.createDataFrame(build_products_rows()),
-        "orders": spark.createDataFrame(build_orders_rows()),
-        "order_items": spark.createDataFrame(build_order_items_rows()),
+        "customers": spark.createDataFrame(build_customers_rows(), schema=CUSTOMERS_SCHEMA),
+        "products": spark.createDataFrame(build_products_rows(), schema=PRODUCTS_SCHEMA),
+        "orders": spark.createDataFrame(build_orders_rows(), schema=ORDERS_SCHEMA),
+        "order_items": spark.createDataFrame(build_order_items_rows(), schema=ORDER_ITEMS_SCHEMA),
     }

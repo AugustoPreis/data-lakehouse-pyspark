@@ -1,3 +1,6 @@
+import shutil
+
+from data_lakehouse_pyspark.config import ICEBERG_WAREHOUSE_DIR
 from data_lakehouse_pyspark.data import build_dataset_frames
 from data_lakehouse_pyspark.spark import build_iceberg_session
 
@@ -5,7 +8,11 @@ from data_lakehouse_pyspark.spark import build_iceberg_session
 def run_iceberg_demo() -> None:
     spark = build_iceberg_session()
     try:
+        shutil.rmtree(ICEBERG_WAREHOUSE_DIR / "demo", ignore_errors=True)
         spark.sql("CREATE NAMESPACE IF NOT EXISTS lakehouse.demo")
+        for table_name in ["customers", "products", "orders", "order_items"]:
+            spark.sql(f"DROP TABLE IF EXISTS lakehouse.demo.{table_name}")
+
         frames = build_dataset_frames(spark)
         for table_name, frame in frames.items():
             frame.createOrReplaceTempView(f"{table_name}_stage")
