@@ -61,7 +61,7 @@ A fonte de dados usada é sintética. Ela foi escolhida para permitir reproduç�
 
 ## O que cada notebook cobre
 
-- [Notebook Delta](../examples/delta_lake_notebook.ipynb)
-- [Notebook Iceberg](../examples/iceberg_notebook.ipynb)
+- Notebook Delta: `examples/delta_lake.ipynb`
+- Notebook Iceberg: `examples/iceberg.ipynb`
 
-Cada notebook apresenta a mesma base lógica e muda apenas o formato de tabela e a configuração da sessão Spark.
+Cada notebook apresenta a mesma base lógica e muda apenas o formato de tabela e a configuração da sessão Spark. Os notebooks mais longos foram mantidos como material complementar.

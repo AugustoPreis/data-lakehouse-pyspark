@@ -22,6 +22,20 @@ Resolve o fluxo completo do projeto com menos fricção do que alternativas mais
 - Java 17 (Spark utiliza).
 - UV instalado localmente.
 
+No Linux, uma forma simples de instalar o Java 17 é:
+
+```bash
+sudo apt install openjdk-17-jre-headless
+```
+
+Depois confirme o `JAVA_HOME` antes de executar o Spark:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+```
+
 ## Estrutura principal
 
 ```txt
@@ -42,6 +56,7 @@ data-lakehouse-pyspark/
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
 ```
 
 2. Garanta que o Python 3.11 esteja disponível.
@@ -56,7 +71,16 @@ uv python install 3.11.13
 uv sync --all-extras
 ```
 
-4. Abra o JupyterLab.
+4. Execute as demos para validar o ambiente.
+
+```bash
+uv run run-delta-demo
+uv run run-iceberg-demo
+```
+
+Os dois comandos recriam as tabelas locais, carregam a base sintética e executam os exemplos de `INSERT`, `UPDATE` e `DELETE`.
+
+5. Abra o JupyterLab.
 
 ```bash
 uv run jupyter lab
@@ -66,10 +90,12 @@ O projeto inclui uma configuração local em `.jupyter/jupyter_server_config.py`
 
 ## Executando os notebooks
 
-Os notebooks ficam em [examples](examples). Eles usam a biblioteca em `src/` e criam os dados localmente em um warehouse dentro de `data/`.
+Os notebooks validados ficam em [examples](examples). Eles usam a biblioteca em `src/` e criam os dados localmente em um warehouse dentro de `data/`.
 
-- [examples/delta_lake_notebook.ipynb](examples/delta_lake_notebook.ipynb)
-- [examples/iceberg_notebook.ipynb](examples/iceberg_notebook.ipynb)
+- [examples/delta_lake.ipynb](examples/delta_lake.ipynb)
+- [examples/iceberg.ipynb](examples/iceberg.ipynb)
+
+Os arquivos `delta_lake_notebook.ipynb` e `iceberg_notebook.ipynb` foram mantidos como material complementar, mas os notebooks acima são os que seguem o fluxo mais direto da atividade e já foram executados com sucesso.
 
 Para usar o kernel do projeto no JupyterLab, rode:
 
